@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مامو فرايد تشيكن · المنيو الرسمي</title>
+<meta name="description" content="منيو مامو فرايد تشيكن بالإسكندرية: وجبات الفرخة والاستربس والساندوتشات والفتة والريزو والوينجز والصوصات.">
+<meta name="theme-color" content="#3a1b0d">
+<meta property="og:title" content="مامو فرايد تشيكن · المنيو الرسمي">
+<meta property="og:description" content="فرايد تشيكن مقرمش في إسكندرية">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>مامو فرايد تشيكن</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">وجبات سنجل</a><a class="chip" href="#s2">وجبات نص فرخة</a><a class="chip" href="#s3">وجبات فاميلي</a><a class="chip" href="#s4">وجبات الاستربس</a><a class="chip" href="#s5">الفتة</a><a class="chip" href="#s6">الريزو</a><a class="chip" href="#s7">ساندوتشات</a><a class="chip" href="#s8">عروض</a><a class="chip" href="#s9">تشيكن وينجز</a><a class="chip" href="#s10">فرايز</a><a class="chip" href="#s11">أرز</a><a class="chip" href="#s12">الصوصات</a><a class="chip" href="#s13">عروض الصوصات</a><a class="chip" href="#s14">إضافات</a><a class="chip" href="#s15">مشروبات</a><a class="chip" href="#s16">حلويات</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">المنيو الرسمي</span>
+    <h1>مامو فرايد تشيكن</h1>
+    <p class="tag">فرايد تشيكن مقرمش في إسكندرية</p>
+    <div class="hero-meta"><span>46 صنفًا في 16 قسمًا</span><span>توصيل لأي مكان في إسكندرية</span><span>اطلب على 16203</span></div>
+    <div class="hero-cta"><a class="btn primary" href="tel:16203" target="_blank" rel="noopener">اطلب من إسكندرية</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="وجبات سنجل"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>وجبات سنجل</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="المامو وان ربع فرخة دارك (فخذ + دبوس) + فرايز ميديام + كول سلو + ثومية + عيش"><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>المامو وان</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div><p class=idesc>ربع فرخة دارك (فخذ + دبوس) + فرايز ميديام + كول سلو + ثومية + عيش</p></div></li><li class="item" data-k="ميني مامو ربع فرخة دارك (فخذ + دبوس) + أرز + فرايز ميديام + كول سلو + ثومية + عيش"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ميني مامو</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div><p class=idesc>ربع فرخة دارك (فخذ + دبوس) + أرز + فرايز ميديام + كول سلو + ثومية + عيش</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="وجبات نص فرخة"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>وجبات نص فرخة</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="المامو إكس نص فرخة: ربع وايت (صدر + جناح) + ربع دارك (فخذ + دبوس) + فرايز + كول سلو + ثومية + عيش"><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>المامو إكس</h3><span class="lead"></span><span class="price">240<i>ج.م</i></span></div><p class=idesc>نص فرخة: ربع وايت (صدر + جناح) + ربع دارك (فخذ + دبوس) + فرايز + كول سلو + ثومية + عيش</p></div></li><li class="item" data-k="البيج مامو نص فرخة: ربع وايت (صدر + جناح) + ربع دارك (فخذ + دبوس) + أرز + فرايز + كول سلو + ثومية + عيش"><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>البيج مامو</h3><span class="lead"></span><span class="price">260<i>ج.م</i></span></div><p class=idesc>نص فرخة: ربع وايت (صدر + جناح) + ربع دارك (فخذ + دبوس) + أرز + فرايز + كول سلو + ثومية + عيش</p></div></li></ul></div></section><section class="sec" id="s3" data-sec="وجبات فاميلي"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>وجبات فاميلي</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="مامو بووم فرخة كاملة (2 صدر + 2 جناح + 2 فخذ + 2 دبوس) + فرايز فاميلي + كول سلو فاميلي + ثومية فاميلي + 4 عيش"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مامو بووم</h3><span class="lead"></span><span class="price">470<i>ج.م</i></span></div><p class=idesc>فرخة كاملة (2 صدر + 2 جناح + 2 فخذ + 2 دبوس) + فرايز فاميلي + كول سلو فاميلي + ثومية فاميلي + 4 عيش</p></div></li><li class="item" data-k="مامو سترايك فرخة كاملة (2 صدر + 2 جناح + 2 فخذ + 2 دبوس) + 3 أرز + فرايز فاميلي + كول سلو فاميلي + ثومية فاميلي + 4 عيش"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مامو سترايك</h3><span class="lead"></span><span class="price">515<i>ج.م</i></span></div><p class=idesc>فرخة كاملة (2 صدر + 2 جناح + 2 فخذ + 2 دبوس) + 3 أرز + فرايز فاميلي + كول سلو فاميلي + ثومية فاميلي + 4 عيش</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="وجبات الاستربس"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>وجبات الاستربس</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="تريو استربس 3 قطع استربس + فرايز + ثومية + كول سلو + عيش"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تريو استربس</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div><p class=idesc>3 قطع استربس + فرايز + ثومية + كول سلو + عيش</p></div></li><li class="item" data-k="ميجا استربس 5 قطع استربس + فرايز لارج + ثومية + كول سلو + 2 عيش"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ميجا استربس</h3><span class="lead"></span><span class="price">215<i>ج.م</i></span></div><p class=idesc>5 قطع استربس + فرايز لارج + ثومية + كول سلو + 2 عيش</p></div></li><li class="item" data-k="استربس الملوك 9 قطع استربس + 3 أرز + 3 ثومية + 3 عيش"><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>استربس الملوك</h3><span class="lead"></span><span class="price">399<i>ج.م</i></span></div><p class=idesc>9 قطع استربس + 3 أرز + 3 ثومية + 3 عيش</p></div></li></ul></div></section><section class="sec" id="s5" data-sec="الفتة"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>الفتة</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="فتة أرز بسمتي + قطع الدجاج الكريسبي + الصوص اللي تختاره، أو ميكس من صوصين."><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فتة</h3><span class="lead"></span><span class="price from">من 110<i>ج.م</i></span></div><p class=idesc>أرز بسمتي + قطع الدجاج الكريسبي + الصوص اللي تختاره، أو ميكس من صوصين.</p><div class="vars"><span><b>M</b><em>110</em></span><span><b>L</b><em>160</em></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="الريزو"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>الريزو</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="ريزو ريزو مامو + قطع دجاج استربس + الصوص اللي تختاره، أو ميكس من صوصين."><div class="thumb empty" aria-hidden="true"><span>ر</span></div><div class="ibody"><div class="irow"><h3>ريزو</h3><span class="lead"></span><span class="price from">من 110<i>ج.م</i></span></div><p class=idesc>ريزو مامو + قطع دجاج استربس + الصوص اللي تختاره، أو ميكس من صوصين.</p><div class="vars"><span><b>M</b><em>110</em></span><span><b>L</b><em>160</em></span></div></div></li><li class="item" data-k="شيزو ريزو مامو + قطع دجاج استربس + صوص الجبنة الطبيعي"><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شيزو</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>ريزو مامو + قطع دجاج استربس + صوص الجبنة الطبيعي</p></div></li><li class="item" data-k="شيزو فاير ريزو مامو + قطع دجاج استربس حارة + صوص الجبنة الطبيعي"><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شيزو فاير</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>ريزو مامو + قطع دجاج استربس حارة + صوص الجبنة الطبيعي</p></div></li></ul></div></section><section class="sec" id="s7" data-sec="ساندوتشات"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>ساندوتشات</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="كلاسيك فيليه تشيكن فيليه + مايونيز + أمريكان تشيز + طماطم + خيار مخلل + خس"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كلاسيك فيليه</h3><span class="lead"></span><span class="price from">من 160<i>ج.م</i></span></div><p class=idesc>تشيكن فيليه + مايونيز + أمريكان تشيز + طماطم + خيار مخلل + خس</p><div class="vars"><span><b>سنجل</b><em>160</em></span><span><b>دبل</b><em>220</em></span></div></div></li><li class="item" data-k="تشيزي لافا تشيكن فيليه + صوص الشيدر الطبيعي + أمريكان تشيز + طماطم + خيار مخلل + خس"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تشيزي لافا</h3><span class="lead"></span><span class="price from">من 175<i>ج.م</i></span></div><p class=idesc>تشيكن فيليه + صوص الشيدر الطبيعي + أمريكان تشيز + طماطم + خيار مخلل + خس</p><div class="vars"><span><b>سنجل</b><em>175</em></span><span><b>دبل</b><em>235</em></span></div></div></li><li class="item" data-k="فرانشي تركي تشيكن فيليه + رومي مدخن + أمريكان تشيز + طماطم + خيار مخلل + خس + رانش صوص"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فرانشي تركي</h3><span class="lead"></span><span class="price from">من 175<i>ج.م</i></span></div><p class=idesc>تشيكن فيليه + رومي مدخن + أمريكان تشيز + طماطم + خيار مخلل + خس + رانش صوص</p><div class="vars"><span><b>سنجل</b><em>175</em></span><span><b>دبل</b><em>235</em></span></div></div></li><li class="item" data-k="سوبر بيكون تشيكن فيليه + بيف بيكون + أمريكان تشيز + طماطم + خس + تيستي صوص + خيار مخلل"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوبر بيكون</h3><span class="lead"></span><span class="price from">من 210<i>ج.م</i></span></div><p class=idesc>تشيكن فيليه + بيف بيكون + أمريكان تشيز + طماطم + خس + تيستي صوص + خيار مخلل</p><div class="vars"><span><b>سنجل</b><em>210</em></span><span><b>دبل</b><em>270</em></span></div></div></li><li class="item" data-k="كريمي مشروم تشيكن فيليه + أمريكان تشيز + مشروم صوص"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريمي مشروم</h3><span class="lead"></span><span class="price from">من 175<i>ج.م</i></span></div><p class=idesc>تشيكن فيليه + أمريكان تشيز + مشروم صوص</p><div class="vars"><span><b>سنجل</b><em>175</em></span><span><b>دبل</b><em>235</em></span></div></div></li><li class="item" data-k="تويستيكو قطع استربس مقرمشة + أمريكان تشيز + طماطم + خس + مايونيز"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تويستيكو</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>قطع استربس مقرمشة + أمريكان تشيز + طماطم + خس + مايونيز</p></div></li><li class="item" data-k="تويستيكو تشيزي رول قطع استربس مقرمشة + رومي مدخن + صوص جبنة + صوص رانش + خيار مخلل"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تويستيكو تشيزي رول</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div><p class=idesc>قطع استربس مقرمشة + رومي مدخن + صوص جبنة + صوص رانش + خيار مخلل</p></div></li><li class="item" data-k="تشيزي فرايز رول فرايز كرينكل + صوص جبنة + صوص تيستي + خس + خيار مخلل"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تشيزي فرايز رول</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div><p class=idesc>فرايز كرينكل + صوص جبنة + صوص تيستي + خس + خيار مخلل</p></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="عروض"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>عروض</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="الدوبل واو أي ساندوتشين راوند من اختيارك (عادي أو سبايسي) + 2 فرايز ميديام + 2 بيبسي."><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>الدوبل واو</h3><span class="lead"></span><span class="price">399<i>ج.م</i></span></div><p class=idesc>أي ساندوتشين راوند من اختيارك (عادي أو سبايسي) + 2 فرايز ميديام + 2 بيبسي.</p></div></li><li class="item" data-k="كومبو ميديام فرايز ميديام + بيبسي (أضفه لأي ساندوتش)"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كومبو ميديام</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div><p class=idesc>فرايز ميديام + بيبسي (أضفه لأي ساندوتش)</p></div></li><li class="item" data-k="كومبو لارج فرايز لارج + بيبسي (أضفه لأي ساندوتش)"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كومبو لارج</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div><p class=idesc>فرايز لارج + بيبسي (أضفه لأي ساندوتش)</p></div></li></ul></div></section><section class="sec" id="s9" data-sec="تشيكن وينجز"><div class="sec-in"><div class="sec-head"><div><span class="num">09</span><h2>تشيكن وينجز</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="نص دستة وينجز 6 أجنحة فرايد مقرمشة + فرايز ميديام + 1 صوص من اختيارك (تايجر، رانش، بافالو، ثومية، تشيلي، سيراتشا، جبنة)."><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نص دستة وينجز</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>6 أجنحة فرايد مقرمشة + فرايز ميديام + 1 صوص من اختيارك (تايجر، رانش، بافالو، ثومية، تشيلي، سيراتشا، جبنة).</p></div></li><li class="item" data-k="دستة وينجز 12 جناح فرايد مقرمش + فرايز لارج + 3 صوص من اختيارك (تايجر، رانش، بافالو، ثومية، تشيلي، سيراتشا، جبنة)."><div class="thumb empty" aria-hidden="true"><span>د</span></div><div class="ibody"><div class="irow"><h3>دستة وينجز</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div><p class=idesc>12 جناح فرايد مقرمش + فرايز لارج + 3 صوص من اختيارك (تايجر، رانش، بافالو، ثومية، تشيلي، سيراتشا، جبنة).</p></div></li></ul></div></section><section class="sec alt" id="s10" data-sec="فرايز"><div class="sec-in"><div class="sec-head"><div><span class="num">10</span><h2>فرايز</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="فرايز بطاطس مقلية مقرمشة"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فرايز</h3><span class="lead"></span><span class="price from">من 25<i>ج.م</i></span></div><p class=idesc>بطاطس مقلية مقرمشة</p><div class="vars"><span><b>ميديام</b><em>25</em></span><span><b>لارج</b><em>35</em></span><span><b>فاميلي</b><em>65</em></span></div></div></li><li class="item" data-k="تشيزي كرينكل فرايز كرينكل بالجبنة"><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تشيزي كرينكل</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div><p class=idesc>فرايز كرينكل بالجبنة</p></div></li><li class="item" data-k="بيكون كرينكل فرايز كرينكل بالجبنة والبيكون"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيكون كرينكل</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div><p class=idesc>فرايز كرينكل بالجبنة والبيكون</p></div></li><li class="item" data-k="كرانشيزو فرايز كرينكل بالجبنة وقطع الدجاج المقرمشة"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كرانشيزو</h3><span class="lead"></span><span class="price">99<i>ج.م</i></span></div><p class=idesc>فرايز كرينكل بالجبنة وقطع الدجاج المقرمشة</p></div></li></ul></div></section><section class="sec" id="s11" data-sec="أرز"><div class="sec-in"><div class="sec-head"><div><span class="num">11</span><h2>أرز</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="أرز مامو أرز مامو"><div class="thumb empty" aria-hidden="true"><span>أ</span></div><div class="ibody"><div class="irow"><h3>أرز مامو</h3><span class="lead"></span><span class="price from">من 30<i>ج.م</i></span></div><p class=idesc>أرز مامو</p><div class="vars"><span><b>ميديام</b><em>30</em></span><span><b>لارج</b><em>40</em></span></div></div></li><li class="item" data-k="أرز بسمتي أرز بسمتي"><div class="thumb empty" aria-hidden="true"><span>أ</span></div><div class="ibody"><div class="irow"><h3>أرز بسمتي</h3><span class="lead"></span><span class="price from">من 30<i>ج.م</i></span></div><p class=idesc>أرز بسمتي</p><div class="vars"><span><b>ميديام</b><em>30</em></span><span><b>لارج</b><em>40</em></span></div></div></li></ul></div></section><section class="sec alt" id="s12" data-sec="الصوصات"><div class="sec-in"><div class="sec-head"><div><span class="num">12</span><h2>الصوصات</h2></div><span class="cnt">5 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="سلطة الكول سلو صوص الثومية"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سلطة الكول سلو</h3><span class="lead"></span><span class="price from">من 15<i>ج.م</i></span></div><p class=idesc>صوص الثومية</p><div class="vars"><span><b>ميديام</b><em>15</em></span><span><b>فاميلي</b><em>35</em></span><span><b>بيج فاميلي</b><em>65</em></span></div></div></li><li class="item compact" data-k="صوص الجبنة الطبيعي صوص باربيكيو"><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صوص الجبنة الطبيعي</h3><span class="lead"></span><span class="price from">من 40<i>ج.م</i></span></div><p class=idesc>صوص باربيكيو</p><div class="vars"><span><b>ميديام</b><em>40</em></span><span><b>فاميلي</b><em>100</em></span></div></div></li><li class="item compact" data-k="صوص رانش صوص تايجر"><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صوص رانش</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div><p class=idesc>صوص تايجر</p></div></li><li class="item compact" data-k="صوص سويت شيلي صوص بافالو"><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صوص سويت شيلي</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div><p class=idesc>صوص بافالو</p></div></li><li class="item compact" data-k="صوص تيستي إضافة هالبينو"><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صوص تيستي</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div><p class=idesc>إضافة هالبينو</p></div></li></ul></div></section><section class="sec" id="s13" data-sec="عروض الصوصات"><div class="sec-in"><div class="sec-head"><div><span class="num">13</span><h2>عروض الصوصات</h2></div><span class="cnt">3 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Dip Mix ثومية سنجل + صوص باربيكيو + صوص رانش أو تيستي أو تايجر"><div class="thumb empty" aria-hidden="true"><span>D</span></div><div class="ibody"><div class="irow"><h3>Dip Mix</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div><p class=idesc>ثومية سنجل + صوص باربيكيو + صوص رانش أو تيستي أو تايجر</p></div></li><li class="item compact" data-k="Hattrick bundle صوص جبنة طبيعي ميديام + صوص ثومية ميديام + صوص رانش أو تيستي أو تايجر"><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>Hattrick bundle</h3><span class="lead"></span><span class="price">59<i>ج.م</i></span></div><p class=idesc>صوص جبنة طبيعي ميديام + صوص ثومية ميديام + صوص رانش أو تيستي أو تايجر</p></div></li><li class="item compact" data-k="7cup bundle صوص جبنة طبيعي ميديام + ثومية فاميلي + صوص باربيكيو + صوص تيستي + صوص رانش + صوص تايجر + صوص سويت شيلي"><div class="thumb empty" aria-hidden="true"><span>7</span></div><div class="ibody"><div class="irow"><h3>7cup bundle</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div><p class=idesc>صوص جبنة طبيعي ميديام + ثومية فاميلي + صوص باربيكيو + صوص تيستي + صوص رانش + صوص تايجر + صوص سويت شيلي</p></div></li></ul></div></section><section class="sec alt" id="s14" data-sec="إضافات"><div class="sec-in"><div class="sec-head"><div><span class="num">14</span><h2>إضافات</h2></div><span class="cnt">صنفان</span></div><ul class="items dense"><li class="item compact" data-k="عيش 3 عيش"><div class="thumb empty" aria-hidden="true"><span>ع</span></div><div class="ibody"><div class="irow"><h3>عيش</h3><span class="lead"></span><span class="price">6<i>ج.م</i></span></div><p class=idesc>3 عيش</p></div></li><li class="item compact" data-k="قطعة استربس "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قطعة استربس</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s15" data-sec="مشروبات"><div class="sec-in"><div class="sec-head"><div><span class="num">15</span><h2>مشروبات</h2></div><span class="cnt">3 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="مياه عصير جهينة"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مياه</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div><p class=idesc>عصير جهينة</p></div></li><li class="item compact" data-k="ميرندا برتقال سفن أب / دايت"><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ميرندا برتقال</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div><p class=idesc>سفن أب / دايت</p></div></li><li class="item compact" data-k="بيبسي / دايت لتر بيبسي"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيبسي / دايت</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div><p class=idesc>لتر بيبسي</p></div></li></ul></div></section><section class="sec alt" id="s16" data-sec="حلويات"><div class="sec-in"><div class="sec-head"><div><span class="num">16</span><h2>حلويات</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="مامو أرز باللبن "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مامو أرز باللبن</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من مامو</h2>
+    <p class="sub">الطلب على الخط الساخن 16203.</p>
+    <div class="branches"><a class="branch" href="tel:16203" target="_blank" rel="noopener"><span class="b-name">فرع إسكندرية</span><span class="b-addr">توصيل لأي مكان في إسكندرية</span><span class="b-cta">اتصل بالخط الساخن <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأسعار وأسماء الأصناف والمكونات منقولة من موقع مامو فرايد تشيكن الرسمي (mumofriedchicken.com). الأسعار بالجنيه المصري وقابلة للتغيير.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اتصل بالخط الساخن</span>
+  <a href="tel:16203" target="_blank" rel="noopener">إسكندرية</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
