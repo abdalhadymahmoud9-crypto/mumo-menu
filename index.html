@@ -345,6 +345,7 @@ ul { list-style: none; }
     <h1 id="brandName"></h1>
     <p class="sub" id="brandTagline"></p>
     <p class="hours" id="brandHours"></p>
+        <div id="orderCta"></div>
 
     <div class="mode" role="radiogroup" aria-label="نوع الطلب">
       <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل المطعم</button>
@@ -489,7 +490,7 @@ ul { list-style: none; }
     </div>
 
     <div class="sheet-foot stack">
-      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+      <button id="sendOrderBtn" class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         <span>إرسال الطلب على واتساب</span>
       </button>
@@ -511,7 +512,7 @@ ul { list-style: none; }
     <div class="sheet-foot">
       <div class="add-row">
         <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
-        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()" id="previewOpenBtn">فتح واتساب</button>
       </div>
     </div>
   </div>
@@ -545,16 +546,23 @@ const SITE = {
   "notice": {
     "label": "مصدر الأسعار",
     "title": "الأسعار من منيو المطعم المنشور",
-    "text": "الأسعار والأصناف منقولة من منيو مامو فرايد تشيكن المنشور على https://mumofriedchicken.com/، والصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم."
+    "text": "الأسعار والأصناف منقولة من منيو مامو فرايد تشيكن المنشور على https://mumofriedchicken.com/، والصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم. الصفحة دي مش تابعة للمطعم رسميًا."
   },
   "footer": {
     "title": "مامو فرايد تشيكن — الإسكندرية",
-    "line": "للطلب: 16203 · المنيو المنشور على موقعه: https://mumofriedchicken.com/",
-    "credit": "الصفحة دي مش تابعة للمطعم. الأسعار والأصناف من المنشور بتاعه."
-  }
+    "line": "للطلب: 16203 · المنيو المنشور على موقعه: https://mumofriedchicken.com/. الصفحة دي مش تابعة للمطعم رسميًا.",
+    "credit": "الصفحة دي مش تابعة للمطعم. الأسعار والأصناف من المنشور بتاعه. الصفحة دي مش تابعة للمطعم رسميًا."
+  },
+  "phone": "16203"
 };
 
-const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;
+const CAFE_PHONE = String(SITE.phone || '').replace(/[^0-9]/g, '');
+const ORDER_SITE = SITE.orderUrl || '';
+const hasWhatsAppNumber = () => /^[0-9]{10,15}$/.test(String(CAFE_WHATSAPP_NUMBER || ''));
+const orderUrlFor = (msg) => hasWhatsAppNumber()
+  ? `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+  : (CAFE_PHONE ? `tel:${CAFE_PHONE}` : ORDER_SITE);   // محتاجه buildWhatsAppMessage
 const CAFE_NAME = SITE.brand;
 
 const CATEGORIES = [
@@ -918,7 +926,9 @@ function submitOrderToWhatsApp(previewOnly) {
     return;
   }
   const msg = buildWhatsAppMessage();
-  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  lastGeneratedWhatsAppUrl = orderUrlFor(msg);
+  if (!lastGeneratedWhatsAppUrl) { showToast('الطلب على رقم المطعم — الرقم مش متظبط على الصفحة'); return; }
+  if (!hasWhatsAppNumber()) { try { if (navigator.clipboard) navigator.clipboard.writeText(msg); } catch (e) {} }
   if (previewOnly) {
     $('whatsappMessagePreviewText').textContent = msg;
     $('previewModal').classList.remove('hidden'); syncLock();
@@ -951,6 +961,23 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
 }
+
+/* زرار الطلب/الاتصال في أول الصفحة */
+(function renderOrderCta(){
+  const box = document.getElementById('orderCta');
+  if (!box) return;
+  const bits = [];
+  if (hasWhatsAppNumber()) bits.push('<a class="btn btn-wa" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="https://wa.me/' + CAFE_WHATSAPP_NUMBER + '" target="_blank" rel="noopener">اطلب على واتساب</a>');
+  if (CAFE_PHONE) bits.push('<a class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="tel:' + CAFE_PHONE + '">اتصل: ' + (SITE.phone || CAFE_PHONE) + '</a>');
+  if (ORDER_SITE) bits.push('<a class="btn btn-line" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="' + ORDER_SITE + '" target="_blank" rel="noopener">اطلب من صفحة المطعم</a>');
+  box.innerHTML = bits.join('');
+  box.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px';
+  const label = hasWhatsAppNumber() ? 'إرسال الطلب على واتساب' : (CAFE_PHONE ? 'اتصل واطلب' : 'اطلب من صفحة المطعم');
+  const sb = document.getElementById('sendOrderBtn');
+  if (sb) { const sp = sb.querySelector('span:last-child'); if (sp) sp.textContent = label; }
+  const pb = document.getElementById('previewOpenBtn');
+  if (pb) pb.textContent = hasWhatsAppNumber() ? 'فتح واتساب' : (CAFE_PHONE ? 'اتصل' : 'افتح صفحة المطعم');
+})();
 </script>
 </body>
 </html>
