@@ -3,7 +3,7 @@
   قالب منيو أوردر — منيو مامو فرايد تشيكن
   - سلة + أحجام + إضافات + ملاحظات صنف
   - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
-  - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
+  - الطلب على رقم المطعم، والإرسال على رقم المطعم
   طريقة الاستخدام: افتح الملف، عدّل SITE وCATEGORIES وMENU_ITEMS في الـscript،
   وبعدين ارفعه كـ index.html في ريبو المطعم (GitHub Pages).
 -->
@@ -356,7 +356,7 @@ ul { list-style: none; }
       <label for="tableNumberSelect">رقم الترابيزة</label>
       <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
     </div>
-    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب المطعم.</p>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والطلب على رقم المطعم.</p>
     <a class="call-direct" href="tel:16203" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;border-radius:12px;background:#0a7c53;color:#fff;font-weight:700;text-decoration:none">اتصل: 16203</a>
   </header>
   <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
@@ -494,7 +494,7 @@ ul { list-style: none; }
     <div class="sheet-foot stack">
       <button id="sendOrderBtn" class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        <span>إرسال الطلب على واتساب</span>
+        <span>الطلب على رقم المطعم</span>
       </button>
       <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
     </div>
@@ -514,7 +514,7 @@ ul { list-style: none; }
     <div class="sheet-foot">
       <div class="add-row">
         <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
-        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()" id="previewOpenBtn">فتح واتساب</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()" id="previewOpenBtn">الطلب على رقم المطعم</button>
       </div>
     </div>
   </div>
@@ -526,10 +526,10 @@ ul { list-style: none; }
 /* =========================================================================
    قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
    السطور اللي لازم تتغير لكل مطعم:
-     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     1) SITE: الاسم، الوصف، المواعيد، رقم المطعم، ملاحظة الأسعار، الفوتر.
      2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
      3) CATEGORIES: الأقسام.
-   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   
    ========================================================================= */
 
 const SITE = {
@@ -921,7 +921,7 @@ function buildWhatsAppMessage() {
 
 let lastGeneratedWhatsAppUrl = '';
 function submitOrderToWhatsApp(previewOnly) {
-  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم واتساب المطعم مش متظبط في الصفحة'); return; }
+  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم المطعم مش متظبط في الصفحة'); return; }
   if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
     showToast('اكتب عنوان التوصيل أو رقم الموبايل');
     $('deliveryAddressInput').focus();
@@ -969,16 +969,16 @@ function showToast(msg) {
   const box = document.getElementById('orderCta');
   if (!box) return;
   const bits = [];
-  if (hasWhatsAppNumber()) bits.push('<a class="btn btn-wa" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="https://wa.me/' + CAFE_WHATSAPP_NUMBER + '" target="_blank" rel="noopener">اطلب على واتساب</a>');
+  if (hasWhatsAppNumber()) bits.push('<a class="btn btn-wa" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="https://wa.me/' + CAFE_WHATSAPP_NUMBER + '" target="_blank" rel="noopener">اطلب على رقم المطعم</a>');
   if (CAFE_PHONE) bits.push('<a class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="tel:' + CAFE_PHONE + '">اتصل: ' + (SITE.phone || CAFE_PHONE) + '</a>');
   if (ORDER_SITE) bits.push('<a class="btn btn-line" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600" href="' + ORDER_SITE + '" target="_blank" rel="noopener">اطلب من صفحة المطعم</a>');
   box.innerHTML = bits.join('');
   box.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px';
-  const label = hasWhatsAppNumber() ? 'إرسال الطلب على واتساب' : (CAFE_PHONE ? 'اتصل واطلب' : 'اطلب من صفحة المطعم');
+  const label = hasWhatsAppNumber() ? 'الطلب على رقم المطعم' : (CAFE_PHONE ? 'اتصل واطلب' : 'اطلب من صفحة المطعم');
   const sb = document.getElementById('sendOrderBtn');
   if (sb) { const sp = sb.querySelector('span:last-child'); if (sp) sp.textContent = label; }
   const pb = document.getElementById('previewOpenBtn');
-  if (pb) pb.textContent = hasWhatsAppNumber() ? 'فتح واتساب' : (CAFE_PHONE ? 'اتصل' : 'افتح صفحة المطعم');
+  if (pb) pb.textContent = hasWhatsAppNumber() ? 'الطلب على رقم المطعم' : (CAFE_PHONE ? 'اتصل' : 'افتح صفحة المطعم');
 })();
 </script>
 </body>
